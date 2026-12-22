@@ -12,7 +12,7 @@
     :root {
       --milk: #FFFDFB;
       --cream: #FFF8FA;
-      --surface: rgba(255, 253, 251, 0.88);
+      --surface: rgba(255, 253, 251, 0.78);
       --nav-bg: rgba(255, 253, 251, 0.88);
       --blush-50: #FFF0F5;
       --blush-100: #FFE3EC;
@@ -54,7 +54,7 @@
     body.dark {
       --milk: #2A1B2E;
       --cream: #1B111F;
-      --surface: rgba(42, 27, 46, 0.88);
+      --surface: rgba(42, 27, 46, 0.78);
       --nav-bg: rgba(36, 22, 40, 0.88);
       --blush-50: rgba(255, 145, 189, 0.14);
       --blush-100: rgba(255, 145, 189, 0.22);
@@ -128,6 +128,121 @@
     .script-font {
       font-family: 'Pacifico', 'Fredoka', cursive;
       display: inline-block;
+    }
+
+    /* Interactive mouse-reactive colorful aurora background */
+    #auroraLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(52px);
+      opacity: 0.9;
+      will-change: transform;
+      transition: background 0.4s ease, opacity 0.4s ease;
+    }
+
+    .aurora-blob.b1 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: -12%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(255, 112, 170, 0.82) 0%, rgba(255, 174, 210, 0.46) 52%, transparent 74%);
+    }
+
+    .aurora-blob.b2 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 580px;
+      max-height: 580px;
+      top: 16%;
+      right: -10%;
+      background: radial-gradient(circle, rgba(186, 145, 255, 0.78) 0%, rgba(226, 200, 255, 0.4) 52%, transparent 74%);
+    }
+
+    .aurora-blob.b3 {
+      width: 42vw;
+      height: 42vw;
+      max-width: 540px;
+      max-height: 540px;
+      bottom: -10%;
+      left: 18%;
+      background: radial-gradient(circle, rgba(255, 184, 140, 0.76) 0%, rgba(255, 224, 198, 0.36) 52%, transparent 74%);
+    }
+
+    .aurora-blob.cursor-orb {
+      width: 430px;
+      height: 430px;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -50%);
+      filter: blur(42px);
+      opacity: 0.92;
+      background: radial-gradient(circle,
+        rgba(255, 92, 158, 0.72) 0%,
+        rgba(190, 142, 255, 0.54) 38%,
+        rgba(255, 198, 148, 0.36) 62%,
+        transparent 76%);
+    }
+
+    body.dark .aurora-blob {
+      opacity: 0.85;
+    }
+
+    body.dark .aurora-blob.b1 {
+      background: radial-gradient(circle, rgba(255, 84, 150, 0.68) 0%, rgba(210, 70, 140, 0.28) 55%, transparent 76%);
+    }
+
+    body.dark .aurora-blob.b2 {
+      background: radial-gradient(circle, rgba(168, 118, 255, 0.66) 0%, rgba(120, 70, 220, 0.26) 55%, transparent 76%);
+    }
+
+    body.dark .aurora-blob.b3 {
+      background: radial-gradient(circle, rgba(255, 166, 130, 0.52) 0%, rgba(200, 100, 160, 0.18) 55%, transparent 76%);
+    }
+
+    body.dark .aurora-blob.cursor-orb {
+      opacity: 0.9;
+      background: radial-gradient(circle,
+        rgba(255, 105, 170, 0.74) 0%,
+        rgba(176, 122, 255, 0.54) 40%,
+        rgba(255, 186, 145, 0.3) 66%,
+        transparent 78%);
+    }
+
+    .mouse-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 45;
+      line-height: 1;
+      user-select: none;
+      transform: translate(-50%, -50%);
+      filter: drop-shadow(0 3px 8px rgba(244, 91, 147, 0.28));
+      animation: heartTrail 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes heartTrail {
+      0% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(0.7) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--hx, 0px)), calc(-50% - 46px)) scale(1.25) rotate(var(--hrot, 18deg));
+      }
+    }
+
+    .name-highlight {
+      color: var(--pink-500);
+      font-weight: 700;
     }
 
     /* Ambient floating layer */
@@ -295,6 +410,8 @@
       position: relative;
       text-align: center;
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 2.5px solid var(--border-main);
       border-radius: 36px;
       padding: 40px 22px 38px;
@@ -500,6 +617,8 @@
     /* Section card wrapper */
     .section-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 2.5px solid var(--border-main);
       border-radius: 34px;
       padding: 34px 20px 36px;
@@ -1123,6 +1242,14 @@
   </style>
 </head>
 <body>
+  <!-- Mouse-reactive colorful aurora background -->
+  <div id="auroraLayer" aria-hidden="true">
+    <div class="aurora-blob b1" id="blob1"></div>
+    <div class="aurora-blob b2" id="blob2"></div>
+    <div class="aurora-blob b3" id="blob3"></div>
+    <div class="aurora-blob cursor-orb" id="cursorOrb"></div>
+  </div>
+
   <!-- Floating ambient background hearts/sparkles -->
   <div id="floatLayer" aria-hidden="true"></div>
 
@@ -1186,7 +1313,7 @@
       <p class="hero-ar">it is literally your day! go celebrate queen 🤍🎀</p>
       <p class="hero-sub">
         not just any random day — it is the birthday of <span class="en-font" style="color:var(--pink-500);font-weight:700;">one of the best</span>.
-        I made you this tiny pink and milky corner with cake, candles, and good vibes only!
+        I (<span class="name-highlight en-font">aiden</span>) made you this tiny pink and milky corner with cake, candles, and good vibes only!
       </p>
 
       <div class="hero-btns">
@@ -1431,6 +1558,7 @@
         <div class="envelope-card" id="envelopeCard">
           <div class="env-icon" id="envIcon" aria-hidden="true">💌</div>
           <h3 style="font-family:'Fredoka',sans-serif; color: var(--pink-500); font-size: 1.24rem; margin-bottom: 6px;">to: rui (certified icon)</h3>
+          <p style="color: var(--cocoa-soft); margin-bottom: 4px; font-size: 0.92rem; font-weight: 700;">from: <span class="name-highlight en-font">aiden</span> 🤍</p>
           <p style="color: var(--cocoa-soft); margin-bottom: 14px; font-size: 0.95rem; font-weight: 600;">tap below to open your note ✨</p>
           <button id="toggleLetterBtn" class="btn btn-primary" type="button">open note 🎀</button>
 
@@ -1442,7 +1570,7 @@
             <p style="margin-top: 8px;">
               I am wishing you a whole new year packed with peace of mind, fun random moments, big wins, and zero stress. never change who you are because you are genuinely <strong style="color: var(--pink-500);">one of the best!</strong> 🎂🌸
             </p>
-            <div class="letter-sign">happy birthday, rui! 💗🎀</div>
+            <div class="letter-sign">happy birthday, rui! — <span class="name-highlight">aiden</span> 💗🎀</div>
           </div>
         </div>
 
@@ -1454,7 +1582,7 @@
     </section>
 
     <footer>
-      <p>made with extra pink, milky frosting, and sparkles just for <span class="en-font" style="color: var(--pink-500);">rui</span> 🤍🎀</p>
+      <p>made with extra pink, milky frosting, and sparkles by <span class="name-highlight en-font">aiden</span>, just for <span class="name-highlight en-font">rui</span> 🤍🎀</p>
     </footer>
   </div>
 
@@ -1873,6 +2001,81 @@
     // Initialize
     renderReasons();
     updateCandleStatus();
+
+    // Interactive mouse-reactive colorful aurora background
+    const blob1 = document.getElementById('blob1');
+    const blob2 = document.getElementById('blob2');
+    const blob3 = document.getElementById('blob3');
+    const cursorOrb = document.getElementById('cursorOrb');
+
+    let targetX = window.innerWidth * 0.5;
+    let targetY = window.innerHeight * 0.4;
+    let curX = targetX;
+    let curY = targetY;
+    let lastSparkTime = 0;
+
+    const trailHearts = ['💗', '💕', '💖', '🩷', '🤍', '💓'];
+
+    function updatePointer(x, y, emitHeart = false) {
+      targetX = x;
+      targetY = y;
+      const now = performance.now();
+      if (emitHeart && now - lastSparkTime > 42) {
+        lastSparkTime = now;
+        const heart = document.createElement('span');
+        heart.className = 'mouse-heart';
+        heart.textContent = trailHearts[Math.floor(Math.random() * trailHearts.length)];
+        const size = 14 + Math.random() * 10;
+        heart.style.fontSize = `${size}px`;
+        heart.style.left = `${x + (Math.random() - 0.5) * 18}px`;
+        heart.style.top = `${y + (Math.random() - 0.5) * 18}px`;
+        heart.style.setProperty('--hx', `${(Math.random() - 0.5) * 34}px`);
+        heart.style.setProperty('--hrot', `${(Math.random() - 0.5) * 44}deg`);
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 960);
+      }
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      updatePointer(e.clientX, e.clientY, true);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches[0]) {
+        updatePointer(e.touches[0].clientX, e.touches[0].clientY, true);
+      }
+    }, { passive: true });
+
+    let t = 0;
+    function animateAurora() {
+      t += 0.015;
+      const driftX = Math.sin(t) * 58;
+      const driftY = Math.cos(t * 0.85) * 46;
+      const scalePulse = 1 + Math.sin(t * 1.1) * 0.08;
+      curX += (targetX - curX) * 0.13;
+      curY += (targetY - curY) * 0.13;
+
+      const nx = (curX / Math.max(window.innerWidth, 1) - 0.5);
+      const ny = (curY / Math.max(window.innerHeight, 1) - 0.5);
+
+      if (cursorOrb) {
+        cursorOrb.style.left = `${curX + driftX * 0.3}px`;
+        cursorOrb.style.top = `${curY + driftY * 0.3}px`;
+        cursorOrb.style.transform = `translate(-50%, -50%) scale(${scalePulse})`;
+      }
+      if (blob1) {
+        blob1.style.transform = `translate(${nx * 240 + driftX}px, ${ny * 190 + driftY}px) scale(${1 + Math.sin(t * 0.7) * 0.09})`;
+      }
+      if (blob2) {
+        blob2.style.transform = `translate(${nx * -260 - driftY}px, ${ny * 200 + driftX}px) scale(${1 + Math.cos(t * 0.9) * 0.09})`;
+      }
+      if (blob3) {
+        blob3.style.transform = `translate(${nx * 210 - driftX * 0.9}px, ${ny * -220 + driftY * 0.9}px) scale(${1 + Math.sin(t * 0.6 + 1.4) * 0.09})`;
+      }
+
+      requestAnimationFrame(animateAurora);
+    }
+    requestAnimationFrame(animateAurora);
 
     window.addEventListener('load', () => {
       setTimeout(() => fireConfetti({ particleCount: 38, spread: 75, origin: { y: 0.35 } }), 450);
